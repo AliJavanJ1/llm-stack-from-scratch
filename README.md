@@ -12,7 +12,7 @@ End-to-end modern language model stack built from first principles in PyTorch & 
 
 | Module | Core Components | Status |
 |---|---|---|
-| [`src/llm_stack/tokenizer/`](src/llm_stack/tokenizer/__init__.py) | Byte-level BPE training, special-token handling, streaming encode/decode | `[ ]` Move BPE code here on Day 1 |
+| [`src/llm_stack/tokenizer/`](src/llm_stack/tokenizer/__init__.py) | Byte-level BPE training, special-token handling, streaming encode/decode | `[x]` Move BPE code here on Day 1 |
 | [`src/llm_stack/model/`](src/llm_stack/model/__init__.py) | `Linear`, `Embedding`, `RMSNorm`, `SwiGLU`, `RoPE`, Causal MHA, `TransformerLM`, `AdamW`, cosine schedule, top-p decoding | `[ ]` Days 1–9 |
 | [`src/llm_stack/kernels/`](src/llm_stack/kernels/__init__.py) | Tiled FlashAttention-2 (PyTorch reference + Triton forward/backward kernels), BF16 profiling | `[ ]` Days 13–17 |
 | [`src/llm_stack/distributed/`](src/llm_stack/distributed/__init__.py) | Naive DDP, Flat DDP, Overlapped/Bucketed DDP, ZeRO-1 `ShardedOptimizer` | `[ ]` Days 20–24 |
