@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+
+# Environments
+.venv/
+venv/
+.pixi/
+
+# Experiment tracking & checkpoints
+wandb/
+*.pt
+*.pth
+*.bin
+*.safetensors
+
+# Raw corpora & large datasets
+*.warc.gz
+*.wet.gz
+data/
+
+# OS
+.DS_Store

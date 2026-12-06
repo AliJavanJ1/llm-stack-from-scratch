@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-stack"
+version = "0.1.0"
+description = "End-to-end modern language model stack built from first principles in PyTorch and Triton."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "torch",
+    "einops",
+    "numpy",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "ruff",
+    "matplotlib",
+]
+scaling = [
+    "scipy",
+]
+demo = [
+    "gradio",
+    "huggingface-hub",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.pixi.workspace]
+channels = ["conda-forge"]
+platforms = ["linux-64"]
+
+[tool.pixi.dependencies]
+python = ">=3.10,<3.14"
+regex = ">=2026.12.2,<2027"
+
+[tool.pixi.pypi-dependencies]
+llm-stack = { path = ".", editable = true }
+
+[tool.pixi.environments]
+default = { features = ["dev"], solve-group = "default" }
+
+[tool.pixi.tasks]
+test = "pytest"
