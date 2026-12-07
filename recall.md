@@ -110,6 +110,29 @@ Why do **activations** (not model weights) often blow up VRAM during training, a
 
 ---
 
+### Q1 — einops & accounting
+Explain the follwing topics:
+- sparcity effect on FLOPS
+- einops
+- $6 \times \text{Data Points} \times \text{Params}$ FLOPs per training step
+- Arithmetic intensity & Accelerator intesity
+- MFU calculation
+- How to reduce memory to use bigger batch sizes?
+
+<details>
+<summary>Reveal Answer</summary>
+
+- $\times 2$ for Tensor Core
+- instead of normal tensor operations (`rearrange`, `einsum`, `reduce`)
+- $2$ (matmul: mul $+$ sum) forwad path $+$ $(2 + 2)$ backward path (input grad $+$ weight grad)
+- FLOPS / Memory Bandwidth: compute-bound or memory-bound and matmul are compute bound and everything else is memory bound (training is compute-bound but inference is memory-bound)
+- Model FLOPs Utilization: `min(1, Arithmetic intensity / Accelerator intesity)` and greater then `0.5` is good
+- Gradient accumulation using min-bathc, activation checkpointing ($O(\sqrt L)$ memory for checkpoints + $O(L)$ computation for recalculation)
+
+</details>
+
+---
+
 ## 50-Day Spaced Review Log
 
 > Check off reviews each morning. Add your own `Q#` below the table at the end of each session.
